@@ -149,7 +149,7 @@ export function analyzeAllPolicies(context: TenantContext): AnalysisResult {
       ...checkMicrosoftManagedPolicy(policy),
       ...checkPrivilegedRoleExclusions(policy, context),
       ...checkGuestExternalUserExclusions(policy, context),
-      ...checkCredentialRegistrationConstraints(policy),
+      ...checkCredentialRegistrationConstraints(policy, context),
       ...checkGuestAuthenticationStrength(policy, context),
       ...checkProtectedActions(policy, context),
       ...checkBreakGlassPerPolicy(policy, breakGlass, context)
@@ -1201,7 +1201,8 @@ function checkGuestExternalUserExclusions(
 // https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-security-info-registration
 
 function checkCredentialRegistrationConstraints(
-  policy: ConditionalAccessPolicy
+  policy: ConditionalAccessPolicy,
+  context: TenantContext
 ): Finding[] {
   const findings: Finding[] = [];
 
