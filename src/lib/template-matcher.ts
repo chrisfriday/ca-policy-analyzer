@@ -7,12 +7,11 @@
 
 import { ConditionalAccessPolicy, TenantContext, isLicensed } from "@/lib/graph-client";
 import {
- PolicyTemplate,
- TemplateFingerprint,
- POLICY_TEMPLATES,
- TemplateCategory,
- TemplatePriority,
- ADMIN_ROLE_IDS,
+  PolicyTemplate,
+  TemplateFingerprint,
+  POLICY_TEMPLATES,
+  TemplateCategory,
+  TemplatePriority,
 } from "@/data/policy-templates";
 import { ROLE_NAME_MAP } from "@/lib/role-names";
 
